@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;KaleSaladB3&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/KaleSaladB3/MMOLoadBalancerSimulation.git&quot;,
+    &quot;accountId&quot;: &quot;ad514ce2-b29c-4e65-844c-1bc9a8cb94e0&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.1629534032746935" />
+      <entry key="MS500" value="2.3059521205158564" />
+      <entry key="S2" value="9.024909235857699" />
+      <entry key="S5" value="20.62384215457979" />
+      <entry key="S10" value="38.0884011153227" />
+      <entry key="S30" value="84.60517368230308" />
+      <entry key="S60" value="111.25936839348681" />
+      <entry key="M2" value="129.66515235239305" />
+      <entry key="M5" value="152.9832568016387" />
+      <entry key="M10" value="177.29590014568743" />
+      <entry key="M15" value="192.35844036305485" />
+      <entry key="M30" value="218.43333137894206" />
+      <entry key="H1" value="242.80126845809403" />
+      <entry key="H2" value="261.3298169157731" />
+      <entry key="H4" value="273.07851814004994" />
+      <entry key="D1" value="284.50875858556316" />
+      <entry key="W1" value="286.6396293716711" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.13115154633242" />
+      <entry key="MS500" value="2.292850818959749" />
+      <entry key="S2" value="9.011436304186319" />
+      <entry key="S5" value="20.6112800090241" />
+      <entry key="S10" value="38.07645375170978" />
+      <entry key="S30" value="84.59595771428123" />
+      <entry key="S60" value="111.2532391885561" />
+      <entry key="M2" value="129.66156271932277" />
+      <entry key="M5" value="152.98157211886922" />
+      <entry key="M10" value="177.29493551283483" />
+      <entry key="M15" value="192.35774702150206" />
+      <entry key="M30" value="218.43294037466754" />
+      <entry key="H1" value="242.80105169731394" />
+      <entry key="H2" value="261.32970033677134" />
+      <entry key="H4" value="273.0784572338311" />
+      <entry key="D1" value="284.50874800860146" />
+      <entry key="W1" value="286.63962784931175" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MoDsPGHeQiws8UZtyWmgveM8IX" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "intial-setup-for-simulation-structure",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="" />
+      <created>1796008234289</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796008234289</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

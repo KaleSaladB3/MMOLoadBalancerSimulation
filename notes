@@ -1,0 +1,38 @@
+// decide between least-connections and bin-packing
+ lc: activeMatches.size() / maxMatchCapacity
+
+//theoretical Erlang-A validation
+  p = (Lamba-effective/c*μ)
+
+• \(\lambda _{\text{effective}}\) = Match arrival rate (Player Arrival Rate ÷ Match Size)
+• c = Total system match capacity (Number of Servers × Server Capacity)
+• μ = Match completion rate (1 ÷ Mean Match Duration)
+When ρ > 1.0 (such as during your weekend surge test), queue lengths will spike until player abandonment stabilizes the system.
+
+
+
+//exonential inter-arrival/patience: t = -((ln(1-U))/lamba)
+    U = random.nextDouble[0,1)  lamba = arrival rpm or meanPatience
+
+// match duration:Ldouble duration = Math.max(1.0, meanDuration + stdDev * random.nextGaussian());
+
+Exponential arrivals
+
+
+
+Exponential patience
+
+Package	Responsibility
+simulation:	Simulation engine, clock, configuration
+events:	Event types and scheduled events
+models:	Player and Match
+queue:	Matchmaking queue and batch formation
+loadbalancer:	Least-Connections algorithm
+servers:	GameServer and ServerPool
+metrics:	Statistics and output calculations
+ui:	JavaFX dashboard and controllers
+
+
+Exponential match duration (or a fixed duration for your first implementation)
+
+
