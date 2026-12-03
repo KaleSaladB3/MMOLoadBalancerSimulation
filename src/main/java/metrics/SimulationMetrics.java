@@ -60,6 +60,26 @@ public class SimulationMetrics {
         return waitTimes.isEmpty() ? 0 : totalWaitTime / waitTimes.size();
     }
 
+    public int getTotalArrivals() {
+        return totalArrivals;
+    }
+
+    public int getTotalMatches() {
+        return totalMatches;
+    }
+
+    public int getTotalMatchedPlayers() {
+        return totalMatchedPlayers;
+    }
+
+    public int getTotalAbandonment() {
+        return totalAbandonment;
+    }
+
+    public double getMaxWaitTime() {
+        return maxWaitTime;
+    }
+
     public double calculateAbandonmentRate(){
         return totalArrivals == 0 ? 0 : (double) totalAbandonment / totalArrivals;
     }

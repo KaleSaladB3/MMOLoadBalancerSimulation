@@ -52,4 +52,12 @@ public class GameServer {
     public void removeMatch(Match match){
         activeMatches.remove(match);
     }
+
+    public int getServerId() {
+    return ServerID;
+    }
+
+    public int getMaxCapacity() {
+    return  maxMatchCapacity;
+    }
 }

@@ -54,6 +54,12 @@ public class SimulationConfig {
         this.randomSeed = randomSeed;
     }
 
+    public SimulationConfig withSeed(long newSeed) {
+        return new SimulationConfig(
+                arrivalRate, surgeMultiplier, meanPatience, meanMatchDuration, matchSize, serverCount, serverCapacity, simulationDuration, newSeed
+        );
+    }
+
     public double getArrivalRate() {
         return arrivalRate;
     }
@@ -91,7 +97,5 @@ public class SimulationConfig {
     }
 
     public double getEffectiveArrivalRate(){ return arrivalRate * surgeMultiplier;}
-
-
 
 }

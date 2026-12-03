@@ -116,6 +116,41 @@ public class SimulationEngine {
         }
     }
 
+    public double getCurrentTime() {
+        return currentTime;
+    }
+
+    public int getCurrentQueueLength() {
+        return matchmakingQueue.getQueueLength();
+    }
+
+    public double getCurrentUtilization() {
+        int totalLoad = 0;
+        for (GameServer server : serverPool.getServers()) {
+            totalLoad += server.getCurrentLoad();
+        }
+        return totalLoad / (double) (config.getServerCount() * config.getServerCapacity());
+    }
+    public List<GameServer> getServers() {
+        return serverPool.getServers();
+    }
+
+    public boolean stepTo(double targetTime) {
+        double clampedTarget = Math.min(targetTime, config.getSimulationDuration());
+
+        while (!futureEventList.isEmpty()
+                && futureEventList.peek().getTimestamp() <= clampedTarget) {
+            SimulationEvent event = futureEventList.poll();
+            currentTime = event.getTimestamp();
+            processNextEvent(event);
+            recordSystemState(currentTime);
+        }
+
+        currentTime = clampedTarget;
+        recordSystemState(currentTime);
+        return currentTime < config.getSimulationDuration();
+    }
+
     private void recordSystemState(double time) {
         int totalLoad = 0;
         for (GameServer server : serverPool.getServers()) {
