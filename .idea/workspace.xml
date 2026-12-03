@@ -5,25 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Match.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,7 +33,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="intial-setup-for-simulation-structure" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -63,61 +56,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1629534032746935" />
-      <entry key="MS500" value="2.3059521205158564" />
-      <entry key="S2" value="9.024909235857699" />
-      <entry key="S5" value="20.62384215457979" />
-      <entry key="S10" value="38.0884011153227" />
-      <entry key="S30" value="84.60517368230308" />
-      <entry key="S60" value="111.25936839348681" />
-      <entry key="M2" value="129.66515235239305" />
-      <entry key="M5" value="152.9832568016387" />
-      <entry key="M10" value="177.29590014568743" />
-      <entry key="M15" value="192.35844036305485" />
-      <entry key="M30" value="218.43333137894206" />
-      <entry key="H1" value="242.80126845809403" />
-      <entry key="H2" value="261.3298169157731" />
-      <entry key="H4" value="273.07851814004994" />
-      <entry key="D1" value="284.50875858556316" />
-      <entry key="W1" value="286.6396293716711" />
+      <entry key="MS100" value="1.1620191164941592E-19" />
+      <entry key="MS500" value="1.6332135506883942E-4" />
+      <entry key="S2" value="0.11635960955698423" />
+      <entry key="S5" value="0.5199931183590952" />
+      <entry key="S10" value="0.9657951402295185" />
+      <entry key="S30" value="1.553101115458104" />
+      <entry key="S60" value="2.0181872901913356" />
+      <entry key="M2" value="4.410429396596439" />
+      <entry key="M5" value="18.098257233979155" />
+      <entry key="M10" value="47.51291151616551" />
+      <entry key="M15" value="81.05947081309603" />
+      <entry key="M30" value="190.54035282576407" />
+      <entry key="H1" value="384.53605721971996" />
+      <entry key="H2" value="621.3784500979174" />
+      <entry key="H4" value="867.6745733111645" />
+      <entry key="D1" value="1546.462020900212" />
+      <entry key="W1" value="1829.0469143228793" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.00000002843021" />
+      <entry key="S2" value="1.0129850915874008" />
+      <entry key="S5" value="1.175945436441723" />
+      <entry key="S10" value="1.4194585047268706" />
+      <entry key="S30" value="1.7513576904488581" />
+      <entry key="S60" value="2.0108936843746092" />
+      <entry key="M2" value="3.1459828357179336" />
+      <entry key="M5" value="7.162241900972325" />
+      <entry key="M10" value="12.184665001899436" />
+      <entry key="M15" value="16.44878137770133" />
+      <entry key="M30" value="28.31221472212118" />
+      <entry key="H1" value="50.76702149981572" />
+      <entry key="H2" value="83.04342202279884" />
+      <entry key="H4" value="118.6587313536415" />
+      <entry key="D1" value="201.03918122364502" />
+      <entry key="W1" value="231.10355637451573" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.13115154633242" />
-      <entry key="MS500" value="2.292850818959749" />
-      <entry key="S2" value="9.011436304186319" />
-      <entry key="S5" value="20.6112800090241" />
-      <entry key="S10" value="38.07645375170978" />
-      <entry key="S30" value="84.59595771428123" />
-      <entry key="S60" value="111.2532391885561" />
-      <entry key="M2" value="129.66156271932277" />
-      <entry key="M5" value="152.98157211886922" />
-      <entry key="M10" value="177.29493551283483" />
-      <entry key="M15" value="192.35774702150206" />
-      <entry key="M30" value="218.43294037466754" />
-      <entry key="H1" value="242.80105169731394" />
-      <entry key="H2" value="261.32970033677134" />
-      <entry key="H4" value="273.0784572338311" />
-      <entry key="D1" value="284.50874800860146" />
-      <entry key="W1" value="286.63962784931175" />
+      <entry key="MS100" value="1.1092929972231379E-5" />
+      <entry key="MS500" value="0.10209623849514504" />
+      <entry key="S2" value="0.5890214824010452" />
+      <entry key="S5" value="1.1730499810025465" />
+      <entry key="S10" value="1.9255495884277132" />
+      <entry key="S30" value="3.0590792730637935" />
+      <entry key="S60" value="3.8847615402857008" />
+      <entry key="M2" value="7.458745940148785" />
+      <entry key="M5" value="25.180826827736833" />
+      <entry key="M10" value="59.629080590549606" />
+      <entry key="M15" value="97.44675444232578" />
+      <entry key="M30" value="218.80005369667072" />
+      <entry key="H1" value="435.2550716583392" />
+      <entry key="H2" value="704.3814789643475" />
+      <entry key="H4" value="986.3036012253942" />
+      <entry key="D1" value="1747.4922948079648" />
+      <entry key="W1" value="2060.1489851249485" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -143,7 +136,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "intial-setup-for-simulation-structure",
+    "git-widget-placeholder": "feat-setup-model-classes",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
