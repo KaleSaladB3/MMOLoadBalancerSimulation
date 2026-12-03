@@ -91,4 +91,7 @@ public class SimulationConfig {
     }
 
     public double getEffectiveArrivalRate(){ return arrivalRate * surgeMultiplier;}
+
+
+
 }

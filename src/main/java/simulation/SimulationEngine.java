@@ -4,9 +4,12 @@ import config.SimulationConfig;
 import loadbalancer.LoadBalancer;
 import metrics.SimulationMetrics;
 import models.GameServer;
+import models.Match;
+import models.Player;
 import queue.MatchmakingQueue;
 import servers.ServerPool;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Random;
@@ -57,18 +60,39 @@ public class SimulationEngine {
             SimulationEvent event = futureEventList.poll();
             currentTime = event.getTimestamp();
             processNextEvent(event);
+            recordSystemState(currentTime);
         }
 
+        recordSystemState(config.getSimulationDuration());
+    }
 
+    public SimulationMetrics getMetrics() {
+        return simulationMetrics;
     }
 
     public void processNextEvent(SimulationEvent event) {
         switch (event.getEventType()) {
             case PLAYER_ARRIVAL:
+                Player player = new Player(nextPlayerId++, generatePatienceTime(), currentTime);
+                matchmakingQueue.addPlayer(player);
+                simulationMetrics.recordArrival();
+                scheduleEvent(SimulationEvent.playerAbandon(currentTime + player.getPatience(), player));
+                evaluateQueue();
+                scheduleEvent(SimulationEvent.playerArrival(currentTime + generateArrivalTime()));
                 break;
             case PLAYER_ABANDON:
+                Player abandoningPlayer = event.getPlayer();
+                if (abandoningPlayer.getPlayerStatus() == Player.Status.IN_QUEUE) {
+                    abandoningPlayer.setPlayerStatus(Player.Status.ABANDONED);
+                    matchmakingQueue.removePlayer(abandoningPlayer);
+                    simulationMetrics.recordAbandonment(abandoningPlayer);
+                    evaluateQueue();
+                }
                 break;
             case MATCH_COMPLETE:
+                Match completedMatch = event.getMatch();
+                completedMatch.getServer().removeMatch(completedMatch);
+                evaluateQueue();
                 break;
         }
     }
@@ -80,7 +104,29 @@ public class SimulationEngine {
         }
     }
 
-    public void evaluateQueue(){}
+    public void evaluateQueue() {
+        while (matchmakingQueue.hasFullBatch() && serverPool.hasAvailableCapacity()) {
+            GameServer server = loadBalancer.leastLoadedServer();
+            List<Player> players = matchmakingQueue.dequeueMatchGroup();
+            Match match = new Match(nextMatchId++, currentTime, players, server);
+            match.setMatchEndTime(generateMatchDuration());
+            loadBalancer.dispatchMatch(match, server);
+            simulationMetrics.recordMatch(match);
+            scheduleEvent(SimulationEvent.matchComplete(match.getMatchEndTime(), match));
+        }
+    }
+
+    private void recordSystemState(double time) {
+        int totalLoad = 0;
+        for (GameServer server : serverPool.getServers()) {
+            totalLoad += server.getCurrentLoad();
+        }
+
+        double utilization = totalLoad
+                / (double) (config.getServerCount() * config.getServerCapacity());
+        simulationMetrics.recordQueueLength(time, matchmakingQueue.getQueueLength());
+        simulationMetrics.recordUtilization(time, utilization);
+    }
 
     public double generateArrivalTime() {
         double meanInterArrivalTime = 1.0 / config.getEffectiveArrivalRate();
