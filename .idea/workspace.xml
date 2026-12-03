@@ -4,12 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="finished up the main classes. need to finish simulation Engine for backend to be complete.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/main.java" afterDir="false" />
+    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="JavaFx dashboard setup">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/models/Match.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/ScenarioResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/ScenarioResult.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ui/DashboardApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ui/DashboardApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,6 +28,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Record" />
         <option value="Class" />
       </list>
     </option>
@@ -26,7 +36,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="intial-setup-for-simulation-structure" />
+        <entry key="$PROJECT_DIR$" value="feat-setup-model-classes" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -59,62 +69,65 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2118863719505741" />
-      <entry key="MS500" value="1.9989359234526525" />
-      <entry key="S2" value="4.163736120892192" />
-      <entry key="S5" value="6.85733653879359" />
-      <entry key="S10" value="8.816045258306076" />
-      <entry key="S30" value="10.75502409322495" />
-      <entry key="S60" value="11.373930281070866" />
-      <entry key="M2" value="12.073631256811906" />
-      <entry key="M5" value="16.411906766892713" />
-      <entry key="M10" value="33.54422674648023" />
-      <entry key="M15" value="58.33725127520995" />
-      <entry key="M30" value="152.53718982979524" />
-      <entry key="H1" value="343.0932964373506" />
-      <entry key="H2" value="598.6907920716563" />
-      <entry key="H4" value="871.4321827607116" />
-      <entry key="D1" value="1595.2587190170127" />
-      <entry key="W1" value="1893.8008902122024" />
+      <entry key="MS100" value="1.1291272515953399" />
+      <entry key="MS500" value="2.5766467018280075" />
+      <entry key="S2" value="8.461912035609922" />
+      <entry key="S5" value="20.237129055470387" />
+      <entry key="S10" value="37.05787465985665" />
+      <entry key="S30" value="71.88211112478001" />
+      <entry key="S60" value="92.56660472428777" />
+      <entry key="M2" value="136.80607200990352" />
+      <entry key="M5" value="327.5041933376982" />
+      <entry key="M10" value="617.9372531299015" />
+      <entry key="M15" value="822.6105289197651" />
+      <entry key="M30" value="1173.511549408474" />
+      <entry key="H1" value="1527.3370492350525" />
+      <entry key="H2" value="1933.7847469529543" />
+      <entry key="H4" value="2372.051895706125" />
+      <entry key="D1" value="3387.2255594902254" />
+      <entry key="W1" value="3786.473371664993" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1971016307853863E-286" />
-      <entry key="S2" value="5.564363357804439E-72" />
-      <entry key="S5" value="5.881340559048895E-29" />
-      <entry key="S10" value="1.4236817322014618E-14" />
-      <entry key="S30" value="6.405536602393293E-5" />
-      <entry key="S60" value="0.019042310258756162" />
-      <entry key="M2" value="0.35588551863411655" />
-      <entry key="M5" value="2.6236897363486706" />
-      <entry key="M10" value="7.420737033478075" />
-      <entry key="M15" value="12.287412920762055" />
-      <entry key="M30" value="25.70761405121571" />
-      <entry key="H1" value="49.68348694896533" />
-      <entry key="H2" value="84.61066359514633" />
-      <entry key="H4" value="123.72611099112609" />
-      <entry key="D1" value="212.5141278432965" />
-      <entry key="W1" value="244.68901061518088" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.1458438760769847E-168" />
+      <entry key="S10" value="2.4110614963105753E-84" />
+      <entry key="S30" value="2.1084879955536115E-28" />
+      <entry key="S60" value="2.0510875863767817E-14" />
+      <entry key="M2" value="2.0351952351616557E-7" />
+      <entry key="M5" value="0.003679265088691063" />
+      <entry key="M10" value="0.11959811898771358" />
+      <entry key="M15" value="0.43461526530708167" />
+      <entry key="M30" value="2.768242611452001" />
+      <entry key="H1" value="14.119020709019846" />
+      <entry key="H2" value="44.36832016606764" />
+      <entry key="H4" value="90.29348152207241" />
+      <entry key="D1" value="205.56498223965426" />
+      <entry key="W1" value="248.50660524059202" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.162519106750452" />
-      <entry key="MS500" value="1.9822128875977525" />
-      <entry key="S2" value="4.154820924644087" />
-      <entry key="S5" value="6.851506848071575" />
-      <entry key="S10" value="8.812313222724198" />
-      <entry key="S30" value="10.753570889874409" />
-      <entry key="S60" value="11.391670030291523" />
-      <entry key="M2" value="12.424612694049092" />
-      <entry key="M5" value="19.020282511661616" />
-      <entry key="M10" value="40.937530245264206" />
-      <entry key="M15" value="70.5909081261683" />
-      <entry key="M30" value="178.20490638994056" />
-      <entry key="H1" value="392.7344758737653" />
-      <entry key="H2" value="683.262982106882" />
-      <entry key="H4" value="995.1288074611473" />
-      <entry key="D1" value="1807.7637224059704" />
-      <entry key="W1" value="2138.4883711432253" />
+      <entry key="MS100" value="1.09825576872546" />
+      <entry key="MS500" value="2.562243936863464" />
+      <entry key="S2" value="8.449413855084336" />
+      <entry key="S5" value="20.22574624543453" />
+      <entry key="S10" value="37.0478861940142" />
+      <entry key="S30" value="71.87587664471532" />
+      <entry key="S60" value="92.56262711575265" />
+      <entry key="M2" value="136.8031442659365" />
+      <entry key="M5" value="327.50498644660286" />
+      <entry key="M10" value="618.0538212983583" />
+      <entry key="M15" value="823.0420123436403" />
+      <entry key="M30" value="1176.274919655506" />
+      <entry key="H1" value="1541.4442852950945" />
+      <entry key="H2" value="1978.1333147210646" />
+      <entry key="H4" value="2462.324197455342" />
+      <entry key="D1" value="3592.781804528008" />
+      <entry key="W1" value="4034.9784372012764" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8,
@@ -131,6 +144,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.DashboardApp.executor": "Run",
+    "Application.DashboardLauncher.executor": "Run",
+    "Application.Launcher.executor": "Run",
     "Application.main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -140,7 +156,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "#3 on feat-setup-model-classes",
+    "git-widget-placeholder": "feat-setup-JavaFX-Dashboard",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -154,7 +170,46 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.main">
+    <configuration name="DashboardApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ui.DashboardApp" />
+      <module name="MMOLoadBalancerSimulation" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DashboardLauncher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ui.DashboardLauncher" />
+      <module name="MMOLoadBalancerSimulation" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ui.Launcher" />
+      <module name="MMOLoadBalancerSimulation" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="main" />
       <module name="MMOLoadBalancerSimulation" />
@@ -165,6 +220,9 @@
     <recent_temporary>
       <list>
         <item itemvalue="Application.main" />
+        <item itemvalue="Application.DashboardLauncher" />
+        <item itemvalue="Application.DashboardApp" />
+        <item itemvalue="Application.Launcher" />
       </list>
     </recent_temporary>
   </component>
@@ -191,6 +249,19 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="finished up the main classes. need to finish simulation Engine for backend to be complete." />
-    <option name="LAST_COMMIT_MESSAGE" value="finished up the main classes. need to finish simulation Engine for backend to be complete." />
+    <MESSAGE value="backend classes are complete" />
+    <MESSAGE value="JavaFx dashboard setup" />
+    <option name="LAST_COMMIT_MESSAGE" value="JavaFx dashboard setup" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ui/DashboardApp.java</url>
+          <line>30</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

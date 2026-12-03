@@ -14,14 +14,6 @@ public class GameServer {
         activeMatches = new ArrayList<>();
     }
 
-    public int getServerID() {
-        return ServerID;
-    }
-
-    public int getMaxMatchCapacity() {
-        return maxMatchCapacity;
-    }
-
     public void setMaxMatchCapacity(int maxMatchCapacity) {
         this.maxMatchCapacity = maxMatchCapacity;
     }
@@ -35,21 +27,30 @@ public class GameServer {
     }
 
 
-    public boolean hasCapacity(){
-        if(activeMatches.size() < maxMatchCapacity){
+    public boolean hasCapacity() {
+        if (activeMatches.size() < maxMatchCapacity) {
             return true;
+        } else {
+            return false;
         }
-        else {return false;}
     }
 
 
-    public void addMatch(Match match){
-        if (hasCapacity()){
+    public void addMatch(Match match) {
+        if (hasCapacity()) {
             activeMatches.add(match);
         }
     }
 
-    public void removeMatch(Match match){
+    public void removeMatch(Match match) {
         activeMatches.remove(match);
+    }
+
+    public int getServerId() {
+        return ServerID;
+    }
+
+    public int getMaxCapacity() {
+        return maxMatchCapacity;
     }
 }

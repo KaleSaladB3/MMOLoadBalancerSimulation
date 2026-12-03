@@ -9,7 +9,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class SimulationMetrics {
-    public record TimePoint(double time, double value) {}
+    public record TimePoint(double time, double value) {
+    }
 
     private int totalArrivals;
     private int totalMatchedPlayers;
@@ -21,17 +22,17 @@ public class SimulationMetrics {
     private final List<TimePoint> utilizationHistory;
     private final List<Double> waitTimes;
 
-    public SimulationMetrics(){
+    public SimulationMetrics() {
         queueHistory = new ArrayList<>();
         utilizationHistory = new ArrayList<>();
         waitTimes = new ArrayList<>();
     }
 
-    public void recordArrival(){
+    public void recordArrival() {
         totalArrivals++;
     }
 
-    public void recordMatch(Match match){
+    public void recordMatch(Match match) {
         Objects.requireNonNull(match, "match");
         totalMatches++;
         totalMatchedPlayers += match.getPlayers().size();
@@ -41,7 +42,7 @@ public class SimulationMetrics {
         }
     }
 
-    public void recordAbandonment(Player player){
+    public void recordAbandonment(Player player) {
         Objects.requireNonNull(player, "player");
         totalAbandonment++;
     }
@@ -56,11 +57,31 @@ public class SimulationMetrics {
         maxWaitTime = Math.max(maxWaitTime, waitTime);
     }
 
-    public double calculateAverageWaitTime(){
+    public double calculateAverageWaitTime() {
         return waitTimes.isEmpty() ? 0 : totalWaitTime / waitTimes.size();
     }
 
-    public double calculateAbandonmentRate(){
+    public int getTotalArrivals() {
+        return totalArrivals;
+    }
+
+    public int getTotalMatches() {
+        return totalMatches;
+    }
+
+    public int getTotalMatchedPlayers() {
+        return totalMatchedPlayers;
+    }
+
+    public int getTotalAbandonment() {
+        return totalAbandonment;
+    }
+
+    public double getMaxWaitTime() {
+        return maxWaitTime;
+    }
+
+    public double calculateAbandonmentRate() {
         return totalArrivals == 0 ? 0 : (double) totalAbandonment / totalArrivals;
     }
 
@@ -96,7 +117,7 @@ public class SimulationMetrics {
         history.add(new TimePoint(time, value));
     }
 
-    public double calculateServerUtilization(){
+    public double calculateServerUtilization() {
         if (utilizationHistory.isEmpty()) {
             return 0;
         }
@@ -116,7 +137,7 @@ public class SimulationMetrics {
         return weightedUtilization / observedDuration;
     }
 
-    public void generateSummary(){
+    public void generateSummary() {
         System.out.printf(
                 "Simulation Summary%n"
                         + "Total arrivals: %d%n"
