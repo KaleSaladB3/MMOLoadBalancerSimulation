@@ -96,6 +96,8 @@ public class SimulationConfig {
         return randomSeed;
     }
 
-    public double getEffectiveArrivalRate(){ return arrivalRate * surgeMultiplier;}
+    public double getEffectiveArrivalRate() {
+        return arrivalRate * surgeMultiplier;
+    }
 
 }

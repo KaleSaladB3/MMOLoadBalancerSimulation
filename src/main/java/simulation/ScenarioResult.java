@@ -9,4 +9,5 @@ public record ScenarioResult(
         double stdDevAbandonmentRate,
         double meanUtilization,
         double stdDevUtilization
-) {}
+) {
+}

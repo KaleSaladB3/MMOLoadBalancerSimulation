@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import metrics.SimulationMetrics;
@@ -26,6 +27,7 @@ import models.GameServer;
 
 import java.util.List;
 
+//dont run dashboard here. run via dashboard launcher
 public class DashboardApp extends Application {
 
     private Label avgWaitLabel;
@@ -61,16 +63,19 @@ public class DashboardApp extends Application {
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(12));
-        root.setStyle("-fx-background-color: #1e1e24;");
+        root.getStyleClass().add("dashboard-root");
 
         root.setTop(buildKpiBar());
         root.setLeft(buildControlPanel());
         root.setCenter(buildChartArea());
+        root.setBottom(buildPlaybackBar());
 
         Scene scene = new Scene(root, 1100, 700);
-        stage.setTitle("MMO Matchmaking Load Balancer — Server Command");
+        scene.getStylesheets().add(getClass().getResource("dashboard.css").toExternalForm());
+        stage.setTitle("MMO Matchmaking Load Balancer");
         stage.setScene(scene);
         stage.show();
+        drawLiveView();
     }
 
     private HBox buildKpiBar() {
@@ -80,10 +85,10 @@ public class DashboardApp extends Application {
         matchesLabel = new Label("--");
 
         HBox bar = new HBox(12,
-                createKpiCard("Avg Wait Time", avgWaitLabel),
-                createKpiCard("Abandonment Rate", abandonRateLabel),
-                createKpiCard("Server Utilization", utilizationLabel),
-                createKpiCard("Matches Created", matchesLabel)
+                createKpiCard("♡  Avg Wait Time", avgWaitLabel),
+                createKpiCard("☁  Abandonment Rate", abandonRateLabel),
+                createKpiCard("✦  Mean Utilization", utilizationLabel),
+                createKpiCard("🎮  Matches Created", matchesLabel)
         );
         bar.setPadding(new Insets(0, 0, 12, 0));
         return bar;
@@ -91,19 +96,19 @@ public class DashboardApp extends Application {
 
     private VBox createKpiCard(String title, Label valueLabel) {
         Label titleLabel = new Label(title);
-        titleLabel.setStyle("-fx-text-fill: #a0a0b0; -fx-font-size: 12px;");
-        valueLabel.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;");
+        titleLabel.getStyleClass().add("kpi-title");
+        valueLabel.getStyleClass().add("kpi-value");
 
         VBox card = new VBox(4, titleLabel, valueLabel);
         card.setPadding(new Insets(12));
-        card.setStyle("-fx-background-color: #2b2b36; -fx-background-radius: 8;");
+        card.getStyleClass().add("kpi-card");
         HBox.setHgrow(card, Priority.ALWAYS);
         return card;
     }
 
     private ScrollPane buildControlPanel() {
-        Label header = new Label("Simulation Parameters");
-        header.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: bold;");
+        Label header = new Label("⚙  Simulation setup");
+        header.getStyleClass().add("section-title");
 
         arrivalRateSpinner = createDoubleSpinner(0.1, 50.0, 0.5, 0.1);
         surgeSpinner = createDoubleSpinner(0.1, 20.0, 1.0, 0.5);
@@ -115,34 +120,12 @@ public class DashboardApp extends Application {
         durationSpinner = createDoubleSpinner(100.0, 50000.0, 1000.0, 100.0);
         seedSpinner = createIntSpinner(1, 999999, 12345, 1);
 
-        Button baselineBtn = createPresetButton("Baseline", () -> applyPreset(0.5, 1.0, 30.0, 60.0, 4, 3, 2));
-        Button surgeBtn = createPresetButton("Heavy Surge", () -> applyPreset(0.5, 4.0, 30.0, 60.0, 4, 3, 2));
-        Button scaledBtn = createPresetButton("Surge + Scaled", () -> applyPreset(0.5, 4.0, 30.0, 60.0, 4, 10, 2));
+        Button baselineBtn = createPresetButton("☁ Baseline", () -> applyPreset(0.5, 1.0, 30.0, 60.0, 4, 3, 2));
+        Button surgeBtn = createPresetButton("⚡ Surge", () -> applyPreset(0.5, 4.0, 30.0, 60.0, 4, 3, 2));
+        Button scaledBtn = createPresetButton("✦ Scaled", () -> applyPreset(0.5, 4.0, 30.0, 60.0, 4, 10, 2));
         HBox presets = new HBox(6, baselineBtn, surgeBtn, scaledBtn);
 
-        clockLabel = new Label("Sim Time: 0.0 / 1000.0 s");
-        clockLabel.setStyle("-fx-text-fill: #4f8ef7; -fx-font-size: 13px; -fx-font-weight: bold;");
-
-        speedSlider = new Slider(1, 100, 20);
-        speedLabel = new Label("Speed: 20x");
-        speedLabel.setStyle("-fx-text-fill: #c8c8d8; -fx-font-size: 11px;");
-        speedSlider.valueProperty().addListener((obs, oldVal, newVal) ->
-                speedLabel.setText(String.format("Speed: %dx", newVal.intValue()))
-        );
-
-        playPauseButton = new Button("Play");
-        playPauseButton.setMaxWidth(Double.MAX_VALUE);
-        playPauseButton.setStyle("-fx-background-color: #4f8ef7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;");
-        playPauseButton.setOnAction(e -> togglePlayPause());
-        HBox.setHgrow(playPauseButton, Priority.ALWAYS);
-
-        resetButton = new Button("Reset");
-        resetButton.setStyle("-fx-background-color: #3a3a4a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;");
-        resetButton.setOnAction(e -> resetSimulation());
-
-        HBox actionButtons = new HBox(8, playPauseButton, resetButton);
-
-        VBox panel = new VBox(8,
+        VBox panel = new VBox(12,
                 header,
                 presets,
                 labeledControl("Arrival Rate (players/s)", arrivalRateSpinner),
@@ -153,26 +136,55 @@ public class DashboardApp extends Application {
                 labeledControl("Server Count", serverCountSpinner),
                 labeledControl("Server Capacity", serverCapacitySpinner),
                 labeledControl("Simulation Duration (s)", durationSpinner),
-                labeledControl("Random Seed", seedSpinner),
-                clockLabel, speedLabel, speedSlider, actionButtons
+                labeledControl("Random Seed", seedSpinner)
         );
-        panel.setPadding(new Insets(14));
-        panel.setStyle("-fx-background-color: #2b2b36;");
+        panel.setPadding(new Insets(16));
+        panel.getStyleClass().add("parameter-panel");
 
         ScrollPane scroll = new ScrollPane(panel);
         scroll.setFitToWidth(true);
-        scroll.setPrefWidth(275);
-        scroll.setStyle("-fx-background: #2b2b36; -fx-background-color: #2b2b36; -fx-background-radius: 8;");
+        scroll.setPrefWidth(285);
+        scroll.getStyleClass().add("parameter-scroll");
         BorderPane.setMargin(scroll, new Insets(0, 12, 0, 0));
         return scroll;
+    }
 
+    private HBox buildPlaybackBar() {
+        clockLabel = new Label("◷  Sim Time: 0.0 / 1000.0 s");
+        clockLabel.getStyleClass().add("simulation-clock");
 
+        speedSlider = new Slider(1, 100, 20);
+        speedSlider.setPrefWidth(150);
+        speedLabel = new Label("Speed 20×");
+        speedLabel.getStyleClass().add("playback-speed");
+        speedSlider.valueProperty().addListener((obs, oldVal, newVal) ->
+                speedLabel.setText(String.format("Speed %d×", newVal.intValue()))
+        );
+
+        playPauseButton = new Button("▶  Play");
+        playPauseButton.getStyleClass().add("play-button");
+        playPauseButton.setOnAction(e -> togglePlayPause());
+
+        resetButton = new Button("↻  Reset");
+        resetButton.getStyleClass().add("reset-button");
+        resetButton.setOnAction(e -> resetSimulation());
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox speedControls = new HBox(10, speedLabel, speedSlider);
+        speedControls.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        HBox controls = new HBox(10, clockLabel, spacer, speedControls, playPauseButton, resetButton);
+        controls.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        controls.setPadding(new Insets(12, 16, 12, 16));
+        controls.getStyleClass().add("playback-bar");
+        BorderPane.setMargin(controls, new Insets(12, 0, 0, 0));
+        return controls;
     }
 
     private void togglePlayPause() {
         if (simTimeline != null && simTimeline.getStatus() == Timeline.Status.RUNNING) {
             simTimeline.pause();
-            playPauseButton.setText("Resume");
+            playPauseButton.setText("▶  Resume");
             return;
         }
 
@@ -181,7 +193,7 @@ public class DashboardApp extends Application {
         }
 
         simTimeline.play();
-        playPauseButton.setText("Pause");
+        playPauseButton.setText("Ⅱ  Pause");
     }
 
     private void startNewLiveRun() {
@@ -222,7 +234,7 @@ public class DashboardApp extends Application {
         populateWaitHistogram(metrics.getWaitTimes());
 
         // Update clock & KPI cards
-        clockLabel.setText(String.format("Sim Time: %.1f / %.0f s", t, config.getSimulationDuration()));
+        clockLabel.setText(String.format("◷  Sim Time: %.1f / %.0f s", t, config.getSimulationDuration()));
         avgWaitLabel.setText(String.format("%.2f s", metrics.calculateAverageWaitTime()));
         abandonRateLabel.setText(String.format("%.2f%%", metrics.calculateAbandonmentRate() * 100));
         utilizationLabel.setText(String.format("%.2f%%", metrics.calculateServerUtilization() * 100));
@@ -232,7 +244,7 @@ public class DashboardApp extends Application {
 
         if (!hasMore) {
             simTimeline.stop();
-            playPauseButton.setText("Play");
+            playPauseButton.setText("▶  Play");
             activeEngine = null;
         }
     }
@@ -242,8 +254,8 @@ public class DashboardApp extends Application {
             simTimeline.stop();
         }
         activeEngine = null;
-        playPauseButton.setText("Play");
-        clockLabel.setText(String.format("Sim Time: 0.0 / %.0f s", durationSpinner.getValue()));
+        playPauseButton.setText("▶  Play");
+        clockLabel.setText(String.format("◷  Sim Time: 0.0 / %.0f s", durationSpinner.getValue()));
         avgWaitLabel.setText("--");
         abandonRateLabel.setText("--");
         utilizationLabel.setText("--");
@@ -280,13 +292,13 @@ public class DashboardApp extends Application {
 
     private VBox labeledControl(String text, Spinner<?> spinner) {
         Label label = new Label(text);
-        label.setStyle("-fx-text-fill: #c8c8d8; -fx-font-size: 11px;");
+        label.getStyleClass().add("control-label");
         return new VBox(3, label, spinner);
     }
 
     private Button createPresetButton(String text, Runnable action) {
         Button btn = new Button(text);
-        btn.setStyle("-fx-background-color: #3a3a4a; -fx-text-fill: #e0e0f0; -fx-font-size: 10px;");
+        btn.getStyleClass().add("preset-button");
         btn.setOnAction(e -> action.run());
         HBox.setHgrow(btn, Priority.ALWAYS);
         btn.setMaxWidth(Double.MAX_VALUE);
@@ -302,20 +314,22 @@ public class DashboardApp extends Application {
         NumberAxis histY = new NumberAxis();
         histY.setLabel("Matched Players");
         waitHistogramChart = new BarChart<>(histX, histY);
-        waitHistogramChart.setTitle("Matched-Player Wait-Time Distribution");
+        waitHistogramChart.setTitle("♡  Matched-Player Wait-Time Distribution");
         waitHistogramChart.setLegendVisible(false);
         waitHistogramChart.setAnimated(false);
 
         liveCanvas = new Canvas(780, 520);
         StackPane canvasPane = new StackPane(liveCanvas);
-        canvasPane.setStyle("-fx-background-color: #181820;");
+        canvasPane.getStyleClass().add("live-view");
         liveCanvas.widthProperty().bind(canvasPane.widthProperty());
         liveCanvas.heightProperty().bind(canvasPane.heightProperty());
+        liveCanvas.widthProperty().addListener((obs, oldValue, newValue) -> drawLiveView());
+        liveCanvas.heightProperty().addListener((obs, oldValue, newValue) -> drawLiveView());
 
-        Tab liveTab = new Tab("Live View", canvasPane);
-        Tab queueTab = new Tab("Queue Length", queueChart);
-        Tab utilTab = new Tab("Server Utilization", utilizationChart);
-        Tab waitTab = new Tab("Wait-Time Histogram", waitHistogramChart);
+        Tab liveTab = new Tab("✦ Live View", canvasPane);
+        Tab queueTab = new Tab("☁ Queue Length", queueChart);
+        Tab utilTab = new Tab("♡ Utilization", utilizationChart);
+        Tab waitTab = new Tab("◷ Wait Times", waitHistogramChart);
 
         TabPane tabs = new TabPane(liveTab, queueTab, utilTab, waitTab);
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
@@ -363,125 +377,123 @@ public class DashboardApp extends Application {
         double w = liveCanvas.getWidth();
         double h = liveCanvas.getHeight();
 
-        // Background
-        gc.setFill(Color.web("#181820"));
+        gc.setFill(Color.web("#201f2b"));
         gc.fillRect(0, 0, w, h);
 
         if (activeEngine == null) {
-            gc.setFill(Color.web("#7a7a8c"));
-            gc.setFont(Font.font(16));
-            gc.fillText("Press Play to start live server visualization", w / 2 - 150, h / 2);
+            gc.setFill(Color.web("#f4eaff"));
+            gc.setFont(Font.font(20));
+            gc.fillText("✦  Ready when you are!", Math.max(24, w / 2 - 115), h / 2 - 8);
+            gc.setFill(Color.web("#b7aec8"));
+            gc.setFont(Font.font(13));
+            gc.fillText("Press Play below to watch your matchmaking system come to life.",
+                    Math.max(24, w / 2 - 205), h / 2 + 20);
             return;
         }
 
         int queueLen = activeEngine.getCurrentQueueLength();
         List<GameServer> servers = activeEngine.getServers();
+        double pad = 22;
+        double top = 58;
+        double contentHeight = Math.max(100, h - top - 22);
+        double queueX = pad;
+        double queueWidth = Math.max(150, w * 0.24);
+        double queueHeight = contentHeight;
+        double queueRight = queueX + queueWidth;
+        double balancerX = queueRight + Math.max(44, w * 0.07);
+        double centerY = top + contentHeight / 2;
+        double nodeRadius = 27;
+        double serverStart = balancerX + nodeRadius + 26;
+        double serverAreaWidth = Math.max(120, w - serverStart - pad);
 
-        // --- 1. MATCHMAKING QUEUE (Left) ---
-        double qX = 24, qY = 50, qW = 200, qH = h - 80;
-        gc.setFill(Color.web("#23232e"));
-        gc.fillRoundRect(qX, qY, qW, qH, 12, 12);
-        gc.setStroke(Color.web("#3a3a4a"));
-        gc.strokeRoundRect(qX, qY, qW, qH, 12, 12);
+        gc.setFill(Color.web("#aaa0bd"));
+        gc.setFont(Font.font(12));
+        gc.fillText("🧺  MATCHMAKING QUEUE", queueX, top - 16);
+        gc.fillText("🖥  SERVER POOL  ·  " + servers.size(), serverStart, top - 16);
 
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(14));
-        gc.fillText("Matchmaking Queue (" + queueLen + ")", qX + 12, qY - 12);
+        gc.setFill(Color.web("#2b2938"));
+        gc.fillRoundRect(queueX, top, queueWidth, queueHeight, 18, 18);
+        gc.setStroke(Color.web("#544b68"));
+        gc.setLineWidth(1.2);
+        gc.strokeRoundRect(queueX, top, queueWidth, queueHeight, 18, 18);
+        gc.setFill(Color.web("#c9b8ff"));
+        gc.setFont(Font.font(13));
+        gc.fillText("Waiting players", queueX + 16, top + 28);
+        gc.setFill(queueLen > 40 ? Color.web("#ff91aa") : Color.web("#f4eaff"));
+        gc.setFont(Font.font(30));
+        gc.fillText(String.valueOf(queueLen), queueX + 16, top + 66);
+        gc.setFill(Color.web("#9187a3"));
+        gc.setFont(Font.font(11));
+        gc.fillText("in matchmaking", queueX + 18, top + 86);
 
-        // Draw waiting players as dots (capped so huge surges don't overflow the box)
-        int maxDots = 180;
-        int dotsToDraw = Math.min(queueLen, maxDots);
-        int cols = 10;
-        double dotSize = 11, gap = 6;
-        for (int i = 0; i < dotsToDraw; i++) {
-            int col = i % cols;
-            int row = i / cols;
-            double dx = qX + 14 + col * (dotSize + gap);
-            double dy = qY + 16 + row * (dotSize + gap);
-            if (dy + dotSize > qY + qH - 10) break;
-
-            // Color shifts yellow/red when queue gets crowded
-            gc.setFill(queueLen > 40 ? Color.web("#f76c6c") : Color.web("#4f8ef7"));
+        int dotColumns = Math.max(5, (int) ((queueWidth - 30) / 15));
+        double dotSize = 7;
+        double dotGap = 7;
+        double dotsTop = top + 106;
+        for (int i = 0; i < Math.min(queueLen, 160); i++) {
+            double dx = queueX + 16 + (i % dotColumns) * (dotSize + dotGap);
+            double dy = dotsTop + (i / dotColumns) * (dotSize + dotGap);
+            if (dy + dotSize > top + queueHeight - 14) {
+                break;
+            }
+            gc.setFill(queueLen > 40 ? Color.web("#ff91aa") : Color.web("#aa9bff"));
             gc.fillOval(dx, dy, dotSize, dotSize);
         }
 
-        // --- 2. LOAD BALANCER NODE (Center) ---
-        double lbX = qX + qW + 65;
-        double lbY = h / 2;
-        gc.setStroke(Color.web("#4f8ef7"));
+        gc.setStroke(Color.web("#8274a8"));
         gc.setLineWidth(2);
-        gc.strokeLine(qX + qW, lbY, lbX - 28, lbY);
-
-        gc.setFill(Color.web("#2b2b36"));
-        gc.fillOval(lbX - 28, lbY - 28, 56, 56);
-        gc.setStroke(Color.web("#4f8ef7"));
-        gc.strokeOval(lbX - 28, lbY - 28, 56, 56);
-        gc.setFill(Color.WHITE);
+        gc.strokeLine(queueRight, centerY, balancerX - nodeRadius, centerY);
+        gc.strokeLine(balancerX + nodeRadius, centerY, serverStart - 12, centerY);
+        gc.setFill(Color.web("#51466f"));
+        gc.fillOval(balancerX - nodeRadius, centerY - nodeRadius, nodeRadius * 2, nodeRadius * 2);
+        gc.setStroke(Color.web("#c9b8ff"));
+        gc.strokeOval(balancerX - nodeRadius, centerY - nodeRadius, nodeRadius * 2, nodeRadius * 2);
+        gc.setFill(Color.web("#fff7ff"));
         gc.setFont(Font.font(12));
-        gc.fillText("LB", lbX - 8, lbY + 4);
+        gc.fillText("♡ LB", balancerX - 15, centerY + 4);
 
-        // --- 3. SERVER POOL (Right) ---
-        double sStartX = lbX + 75;
-        double sAreaW = w - sStartX - 24;
         int serverCount = servers.size();
-        int gridCols = serverCount > 6 ? 2 : 1;
-        int gridRows = (int) Math.ceil(serverCount / (double) gridCols);
-
-        double cardW = (sAreaW - (gridCols - 1) * 14) / gridCols;
-        double cardH = Math.min(72, (h - 90 - (gridRows - 1) * 10) / Math.max(1, gridRows));
-
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(14));
-        gc.fillText("Server Pool (" + serverCount + " servers)", sStartX, qY - 12);
+        int columns = Math.min(3, Math.max(1, serverCount));
+        int rows = (int) Math.ceil(serverCount / (double) columns);
+        double gap = 12;
+        double cardWidth = (serverAreaWidth - gap * (columns - 1)) / columns;
+        double cardHeight = Math.max(60, Math.min(104,
+                (contentHeight - gap * (rows - 1)) / Math.max(1, rows)));
 
         for (int i = 0; i < serverCount; i++) {
             GameServer server = servers.get(i);
-            int col = i % gridCols;
-            int row = i / gridCols;
-            double sx = sStartX + col * (cardW + 14);
-            double sy = qY + row * (cardH + 10);
-
+            int column = i % columns;
+            int row = i / columns;
+            double x = serverStart + column * (cardWidth + gap);
+            double y = top + row * (cardHeight + gap);
             int load = server.getCurrentLoad();
-            int cap = server.getMaxCapacity();
-            boolean isFull = load >= cap;
+            int capacity = server.getMaxCapacity();
+            boolean full = load >= capacity;
+            Color accent = full ? Color.web("#ff91aa") : Color.web("#9be7c4");
 
-            // Routing line from Load Balancer to left-column servers
-            if (col == 0) {
-                gc.setStroke(isFull ? Color.web("#55333a") : Color.web("#3a3a4a"));
-                gc.setLineWidth(1.5);
-                gc.strokeLine(lbX + 28, lbY, sx, sy + cardH / 2);
+            gc.setFill(Color.web("#2b2938"));
+            gc.fillRoundRect(x, y, cardWidth, cardHeight, 16, 16);
+            gc.setStroke(full ? Color.web("#8b5267") : Color.web("#514a63"));
+            gc.setLineWidth(1.2);
+            gc.strokeRoundRect(x, y, cardWidth, cardHeight, 16, 16);
+            gc.setFill(accent);
+            gc.fillRoundRect(x + 12, y + 13, 8, 8, 8, 8);
+            gc.setFill(Color.web("#f4eaff"));
+            gc.setFont(Font.font(13));
+            gc.fillText("Server " + server.getServerId(), x + 28, y + 21);
+            gc.setFill(Color.web("#bbb2ca"));
+            gc.setFont(Font.font(11));
+            gc.fillText(full ? "At capacity" : "Ready for matches", x + 14, y + 43);
+            gc.setFill(Color.web("#454052"));
+            gc.fillRoundRect(x + 14, y + cardHeight - 22, Math.max(12, cardWidth - 28), 8, 8, 8);
+            gc.setFill(accent);
+            double loadWidth = (cardWidth - 28) * load / (double) capacity;
+            if (loadWidth > 0) {
+                gc.fillRoundRect(x + 14, y + cardHeight - 22, loadWidth, 8, 8, 8);
             }
-
-            // Server card
-            gc.setFill(Color.web("#23232e"));
-            gc.fillRoundRect(sx, sy, cardW, cardH, 10, 10);
-            gc.setStroke(isFull ? Color.web("#f76c6c") : Color.web("#4cd964"));
-            gc.setLineWidth(1.5);
-            gc.strokeRoundRect(sx, sy, cardW, cardH, 10, 10);
-
-            // Server label
-            gc.setFill(Color.web("#d0d0e0"));
-            gc.setFont(Font.font(12));
-            gc.fillText("Server " + server.getServerId() + " (" + load + "/" + cap + ")", sx + 10, sy + 18);
-
-            // Match slots inside the server
-            double slotY = sy + 28;
-            double slotH = Math.max(14, cardH - 38);
-            double slotGap = 6;
-            double slotW = (cardW - 20 - (cap - 1) * slotGap) / Math.max(1, cap);
-
-            for (int s = 0; s < cap; s++) {
-                double slotX = sx + 10 + s * (slotW + slotGap);
-                if (s < load) {
-                    gc.setFill(isFull ? Color.web("#f76c6c") : Color.web("#4cd964"));
-                    gc.fillRoundRect(slotX, slotY, slotW, slotH, 5, 5);
-                } else {
-                    gc.setFill(Color.web("#181820"));
-                    gc.fillRoundRect(slotX, slotY, slotW, slotH, 5, 5);
-                    gc.setStroke(Color.web("#3a3a4a"));
-                    gc.strokeRoundRect(slotX, slotY, slotW, slotH, 5, 5);
-                }
-            }
+            gc.setFill(Color.web("#ded5ec"));
+            gc.setFont(Font.font(10));
+            gc.fillText(load + " / " + capacity + " matches", x + 14, y + cardHeight - 28);
         }
     }
 

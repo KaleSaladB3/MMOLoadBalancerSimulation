@@ -8,22 +8,22 @@ import java.util.List;
 public class ServerPool {
     private List<GameServer> Servers;
 
- public ServerPool(){
-     Servers = new ArrayList<>();
- }
+    public ServerPool() {
+        Servers = new ArrayList<>();
+    }
 
 
- public void addServer(GameServer server){
-     Servers.add(server);
- }
+    public void addServer(GameServer server) {
+        Servers.add(server);
+    }
 
     public List<GameServer> getServers() {
         return Servers;
     }
 
-    public boolean hasAvailableCapacity(){
-     boolean hasCapacity = false;
-     GameServer curr;
+    public boolean hasAvailableCapacity() {
+        boolean hasCapacity = false;
+        GameServer curr;
         for (GameServer server : Servers) {
             curr = server;
 
@@ -32,10 +32,10 @@ public class ServerPool {
                 break;
             }
         }
-     return hasCapacity;
+        return hasCapacity;
     }
 
-    public List<GameServer> AvailableServers(){
+    public List<GameServer> AvailableServers() {
         List<GameServer> available = new ArrayList<>();
         GameServer curr;
 

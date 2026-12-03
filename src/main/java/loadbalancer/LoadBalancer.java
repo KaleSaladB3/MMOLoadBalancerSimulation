@@ -9,15 +9,15 @@ import java.util.List;
 public class LoadBalancer {
     private ServerPool serverPool;
 
-    public LoadBalancer(ServerPool serverPool){
+    public LoadBalancer(ServerPool serverPool) {
         this.serverPool = serverPool;
     }
 
     public GameServer leastLoadedServer() {
 
-        if (!serverPool.hasAvailableCapacity()) {return null;}
-
-        else {
+        if (!serverPool.hasAvailableCapacity()) {
+            return null;
+        } else {
             List<GameServer> availableServers = serverPool.AvailableServers();
             GameServer smallest = availableServers.get(0);
 
@@ -32,8 +32,8 @@ public class LoadBalancer {
     }
 
 
-    public void dispatchMatch(Match match, GameServer server){
-        if (server != null && server.hasCapacity()){
+    public void dispatchMatch(Match match, GameServer server) {
+        if (server != null && server.hasCapacity()) {
             match.startMatch();
             server.addMatch(match);
         }

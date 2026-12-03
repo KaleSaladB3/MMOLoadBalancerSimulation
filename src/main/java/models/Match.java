@@ -9,7 +9,7 @@ public class Match {
     private List<Player> players;
     private GameServer server;
 
-    public Match(int matchId, double matchStartTime, List<Player> players, GameServer server){
+    public Match(int matchId, double matchStartTime, List<Player> players, GameServer server) {
         this.matchId = matchId;
         this.matchStartTime = matchStartTime;
         matchEndTime = -1;
@@ -44,10 +44,10 @@ public class Match {
         return server;
     }
 
-    public void startMatch(){
-             Player curr;
+    public void startMatch() {
+        Player curr;
 
-        for (int a = 0; a < players.size(); a++){
+        for (int a = 0; a < players.size(); a++) {
             curr = players.get(a);
 
             curr.setPlayerStatus(Player.Status.MATCHED);

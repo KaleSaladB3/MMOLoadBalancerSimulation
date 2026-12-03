@@ -3,12 +3,15 @@ package models;
 public class Player {
 
     private int playerId;
-    public enum Status{IN_QUEUE, MATCHED, ABANDONED};
+
+    public enum Status {IN_QUEUE, MATCHED, ABANDONED}
+
+    ;
     private Status playerStatus;
     private double patience;
     private double arrivalTime;
 
-    public Player (int playerId,double patience, double arrivalTime ){
+    public Player(int playerId, double patience, double arrivalTime) {
         this.playerId = playerId;
         this.patience = patience;
         this.arrivalTime = arrivalTime;
@@ -35,7 +38,7 @@ public class Player {
         return playerId;
     }
 
-    public double getWaitTime(double currentTime){
+    public double getWaitTime(double currentTime) {
         return currentTime - arrivalTime;
     }
 }

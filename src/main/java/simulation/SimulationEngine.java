@@ -131,6 +131,7 @@ public class SimulationEngine {
         }
         return totalLoad / (double) (config.getServerCount() * config.getServerCapacity());
     }
+
     public List<GameServer> getServers() {
         return serverPool.getServers();
     }

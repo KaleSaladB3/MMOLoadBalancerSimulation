@@ -4,16 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="backend classes are complete">
-      <change afterPath="$PROJECT_DIR$/src/main/java/simulation/ScenarioResult.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ui/DashboardApp.java" afterDir="false" />
+    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="JavaFx dashboard setup">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/models/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Match.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/ScenarioResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/ScenarioResult.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ui/DashboardApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ui/DashboardApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.771246692446418" />
-      <entry key="MS500" value="6.3773555053679045" />
-      <entry key="S2" value="18.248486919212343" />
-      <entry key="S5" value="36.10849264365841" />
-      <entry key="S10" value="55.59553627595593" />
-      <entry key="S30" value="90.86894045121622" />
-      <entry key="S60" value="123.4955744432401" />
-      <entry key="M2" value="164.17758412297147" />
-      <entry key="M5" value="210.84587576226136" />
-      <entry key="M10" value="239.00124032738023" />
-      <entry key="M15" value="261.83947827095767" />
-      <entry key="M30" value="336.15061241149084" />
-      <entry key="H1" value="501.8160736754425" />
-      <entry key="H2" value="787.9997839910046" />
-      <entry key="H4" value="1139.3171227589376" />
-      <entry key="D1" value="2034.094025300829" />
-      <entry key="W1" value="2397.495745980141" />
+      <entry key="MS100" value="1.1291272515953399" />
+      <entry key="MS500" value="2.5766467018280075" />
+      <entry key="S2" value="8.461912035609922" />
+      <entry key="S5" value="20.237129055470387" />
+      <entry key="S10" value="37.05787465985665" />
+      <entry key="S30" value="71.88211112478001" />
+      <entry key="S60" value="92.56660472428777" />
+      <entry key="M2" value="136.80607200990352" />
+      <entry key="M5" value="327.5041933376982" />
+      <entry key="M10" value="617.9372531299015" />
+      <entry key="M15" value="822.6105289197651" />
+      <entry key="M30" value="1173.511549408474" />
+      <entry key="H1" value="1527.3370492350525" />
+      <entry key="H2" value="1933.7847469529543" />
+      <entry key="H4" value="2372.051895706125" />
+      <entry key="D1" value="3387.2255594902254" />
+      <entry key="W1" value="3786.473371664993" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.3897983511998845E-109" />
-      <entry key="S5" value="7.53268033845432E-44" />
-      <entry key="S10" value="3.730907431801226E-22" />
-      <entry key="S30" value="1.131982887342801E-7" />
-      <entry key="S60" value="4.7524610978569857E-4" />
-      <entry key="M2" value="0.030979418343975006" />
-      <entry key="M5" value="0.43525919296067067" />
-      <entry key="M10" value="1.3008217375876976" />
-      <entry key="M15" value="2.1335390718976552" />
-      <entry key="M30" value="6.13340950074337" />
-      <entry key="H1" value="21.01616557196701" />
-      <entry key="H2" value="54.13117312694954" />
-      <entry key="H4" value="99.73408906196074" />
-      <entry key="D1" value="209.00034650742063" />
-      <entry key="W1" value="249.09568470679994" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.1458438760769847E-168" />
+      <entry key="S10" value="2.4110614963105753E-84" />
+      <entry key="S30" value="2.1084879955536115E-28" />
+      <entry key="S60" value="2.0510875863767817E-14" />
+      <entry key="M2" value="2.0351952351616557E-7" />
+      <entry key="M5" value="0.003679265088691063" />
+      <entry key="M10" value="0.11959811898771358" />
+      <entry key="M15" value="0.43461526530708167" />
+      <entry key="M30" value="2.768242611452001" />
+      <entry key="H1" value="14.119020709019846" />
+      <entry key="H2" value="44.36832016606764" />
+      <entry key="H4" value="90.29348152207241" />
+      <entry key="D1" value="205.56498223965426" />
+      <entry key="W1" value="248.50660524059202" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7210023092011892" />
-      <entry key="MS500" value="6.343584235837765" />
-      <entry key="S2" value="18.223488183606225" />
-      <entry key="S5" value="36.08834401503276" />
-      <entry key="S10" value="55.58004802517241" />
-      <entry key="S30" value="90.86053100383201" />
-      <entry key="S60" value="123.49029031304764" />
-      <entry key="M2" value="164.20451979756822" />
-      <entry key="M5" value="211.27797945553675" />
-      <entry key="M10" value="240.29882654308258" />
-      <entry key="M15" value="263.9694513318403" />
-      <entry key="M30" value="342.27686339674375" />
-      <entry key="H1" value="522.8161425421621" />
-      <entry key="H2" value="842.1075041920883" />
-      <entry key="H4" value="1239.0281231414792" />
-      <entry key="D1" value="2243.0855372399865" />
-      <entry key="W1" value="2646.589894228517" />
+      <entry key="MS100" value="1.09825576872546" />
+      <entry key="MS500" value="2.562243936863464" />
+      <entry key="S2" value="8.449413855084336" />
+      <entry key="S5" value="20.22574624543453" />
+      <entry key="S10" value="37.0478861940142" />
+      <entry key="S30" value="71.87587664471532" />
+      <entry key="S60" value="92.56262711575265" />
+      <entry key="M2" value="136.8031442659365" />
+      <entry key="M5" value="327.50498644660286" />
+      <entry key="M10" value="618.0538212983583" />
+      <entry key="M15" value="823.0420123436403" />
+      <entry key="M30" value="1176.274919655506" />
+      <entry key="H1" value="1541.4442852950945" />
+      <entry key="H2" value="1978.1333147210646" />
+      <entry key="H4" value="2462.324197455342" />
+      <entry key="D1" value="3592.781804528008" />
+      <entry key="W1" value="4034.9784372012764" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -165,7 +170,7 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.DashboardLauncher">
+  <component name="RunManager" selected="Application.main">
     <configuration name="DashboardApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="ui.DashboardApp" />
       <module name="MMOLoadBalancerSimulation" />
@@ -245,14 +250,15 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="finished up the main classes. need to finish simulation Engine for backend to be complete." />
     <MESSAGE value="backend classes are complete" />
-    <option name="LAST_COMMIT_MESSAGE" value="backend classes are complete" />
+    <MESSAGE value="JavaFx dashboard setup" />
+    <option name="LAST_COMMIT_MESSAGE" value="JavaFx dashboard setup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ui/DashboardApp.java</url>
-          <line>28</line>
+          <line>30</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>

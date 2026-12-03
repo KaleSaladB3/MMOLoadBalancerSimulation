@@ -2,7 +2,11 @@ package queue;
 
 import models.Player;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Queue;
 
 public class MatchmakingQueue {
     private final Queue<Player> players;
@@ -40,11 +44,12 @@ public class MatchmakingQueue {
                 x++;
             }
             return offToGame;
+        } else {
+            throw new IllegalStateException("not enough players.");
         }
-        else {throw new IllegalStateException("not enough players.");}
     }
 
-    public int getQueueLength(){
+    public int getQueueLength() {
         return players.size();
     }
 
