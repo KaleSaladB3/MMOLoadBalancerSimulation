@@ -28,7 +28,8 @@ public class Match {
     }
 
     public double setMatchEndTime(double duration) {
-        return matchStartTime - duration;
+        matchEndTime = matchStartTime + duration;
+        return matchEndTime;
     }
 
     public double getMatchEndTime() {

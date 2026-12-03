@@ -4,19 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="">
+    <list default="true" id="ee46a349-3fdb-4a5d-a3d5-bec8612d583a" name="Changes" comment="finished up the main classes. need to finish simulation Engine for backend to be complete.">
+      <change afterPath="$PROJECT_DIR$/src/main/java/main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/config/SimulationConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/loadbalancer/LoadBalancer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/metrics/SimulationMetrics.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/models/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/GameServer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/models/Match.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Match.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/models/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queue/MatchmakingQueue.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servers/ServerPool.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/EventType.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEngine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/simulation/SimulationEvent.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,73 +37,83 @@
     &quot;assignee&quot;: &quot;KaleSaladB3&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/KaleSaladB3/MMOLoadBalancerSimulation.git&quot;,
-    &quot;accountId&quot;: &quot;ad514ce2-b29c-4e65-844c-1bc9a8cb94e0&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/KaleSaladB3/MMOLoadBalancerSimulation.git",
+    "accountId": "ad514ce2-b29c-4e65-844c-1bc9a8cb94e0"
+  },
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
+    },
+    "owner": "KaleSaladB3",
+    "repository": "MMOLoadBalancerSimulation"
   }
-}</component>
+}]]></component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1620191164941592E-19" />
-      <entry key="MS500" value="1.6332135506883942E-4" />
-      <entry key="S2" value="0.11635960955698423" />
-      <entry key="S5" value="0.5199931183590952" />
-      <entry key="S10" value="0.9657951402295185" />
-      <entry key="S30" value="1.553101115458104" />
-      <entry key="S60" value="2.0181872901913356" />
-      <entry key="M2" value="4.410429396596439" />
-      <entry key="M5" value="18.098257233979155" />
-      <entry key="M10" value="47.51291151616551" />
-      <entry key="M15" value="81.05947081309603" />
-      <entry key="M30" value="190.54035282576407" />
-      <entry key="H1" value="384.53605721971996" />
-      <entry key="H2" value="621.3784500979174" />
-      <entry key="H4" value="867.6745733111645" />
-      <entry key="D1" value="1546.462020900212" />
-      <entry key="W1" value="1829.0469143228793" />
+      <entry key="MS100" value="1.2118863719505741" />
+      <entry key="MS500" value="1.9989359234526525" />
+      <entry key="S2" value="4.163736120892192" />
+      <entry key="S5" value="6.85733653879359" />
+      <entry key="S10" value="8.816045258306076" />
+      <entry key="S30" value="10.75502409322495" />
+      <entry key="S60" value="11.373930281070866" />
+      <entry key="M2" value="12.073631256811906" />
+      <entry key="M5" value="16.411906766892713" />
+      <entry key="M10" value="33.54422674648023" />
+      <entry key="M15" value="58.33725127520995" />
+      <entry key="M30" value="152.53718982979524" />
+      <entry key="H1" value="343.0932964373506" />
+      <entry key="H2" value="598.6907920716563" />
+      <entry key="H4" value="871.4321827607116" />
+      <entry key="D1" value="1595.2587190170127" />
+      <entry key="W1" value="1893.8008902122024" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.00000002843021" />
-      <entry key="S2" value="1.0129850915874008" />
-      <entry key="S5" value="1.175945436441723" />
-      <entry key="S10" value="1.4194585047268706" />
-      <entry key="S30" value="1.7513576904488581" />
-      <entry key="S60" value="2.0108936843746092" />
-      <entry key="M2" value="3.1459828357179336" />
-      <entry key="M5" value="7.162241900972325" />
-      <entry key="M10" value="12.184665001899436" />
-      <entry key="M15" value="16.44878137770133" />
-      <entry key="M30" value="28.31221472212118" />
-      <entry key="H1" value="50.76702149981572" />
-      <entry key="H2" value="83.04342202279884" />
-      <entry key="H4" value="118.6587313536415" />
-      <entry key="D1" value="201.03918122364502" />
-      <entry key="W1" value="231.10355637451573" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.1971016307853863E-286" />
+      <entry key="S2" value="5.564363357804439E-72" />
+      <entry key="S5" value="5.881340559048895E-29" />
+      <entry key="S10" value="1.4236817322014618E-14" />
+      <entry key="S30" value="6.405536602393293E-5" />
+      <entry key="S60" value="0.019042310258756162" />
+      <entry key="M2" value="0.35588551863411655" />
+      <entry key="M5" value="2.6236897363486706" />
+      <entry key="M10" value="7.420737033478075" />
+      <entry key="M15" value="12.287412920762055" />
+      <entry key="M30" value="25.70761405121571" />
+      <entry key="H1" value="49.68348694896533" />
+      <entry key="H2" value="84.61066359514633" />
+      <entry key="H4" value="123.72611099112609" />
+      <entry key="D1" value="212.5141278432965" />
+      <entry key="W1" value="244.68901061518088" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1092929972231379E-5" />
-      <entry key="MS500" value="0.10209623849514504" />
-      <entry key="S2" value="0.5890214824010452" />
-      <entry key="S5" value="1.1730499810025465" />
-      <entry key="S10" value="1.9255495884277132" />
-      <entry key="S30" value="3.0590792730637935" />
-      <entry key="S60" value="3.8847615402857008" />
-      <entry key="M2" value="7.458745940148785" />
-      <entry key="M5" value="25.180826827736833" />
-      <entry key="M10" value="59.629080590549606" />
-      <entry key="M15" value="97.44675444232578" />
-      <entry key="M30" value="218.80005369667072" />
-      <entry key="H1" value="435.2550716583392" />
-      <entry key="H2" value="704.3814789643475" />
-      <entry key="H4" value="986.3036012253942" />
-      <entry key="D1" value="1747.4922948079648" />
-      <entry key="W1" value="2060.1489851249485" />
+      <entry key="MS100" value="1.162519106750452" />
+      <entry key="MS500" value="1.9822128875977525" />
+      <entry key="S2" value="4.154820924644087" />
+      <entry key="S5" value="6.851506848071575" />
+      <entry key="S10" value="8.812313222724198" />
+      <entry key="S30" value="10.753570889874409" />
+      <entry key="S60" value="11.391670030291523" />
+      <entry key="M2" value="12.424612694049092" />
+      <entry key="M5" value="19.020282511661616" />
+      <entry key="M10" value="40.937530245264206" />
+      <entry key="M15" value="70.5909081261683" />
+      <entry key="M30" value="178.20490638994056" />
+      <entry key="H1" value="392.7344758737653" />
+      <entry key="H2" value="683.262982106882" />
+      <entry key="H4" value="995.1288074611473" />
+      <entry key="D1" value="1807.7637224059704" />
+      <entry key="W1" value="2138.4883711432253" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -128,6 +131,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -136,7 +140,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "feat-setup-model-classes",
+    "git-widget-placeholder": "#3 on feat-setup-model-classes",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -150,6 +154,20 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="main" />
+      <module name="MMOLoadBalancerSimulation" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.main" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -170,5 +188,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="finished up the main classes. need to finish simulation Engine for backend to be complete." />
+    <option name="LAST_COMMIT_MESSAGE" value="finished up the main classes. need to finish simulation Engine for backend to be complete." />
   </component>
 </project>
