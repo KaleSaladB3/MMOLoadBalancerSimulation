@@ -41,4 +41,4 @@ mvn test
 
 ## Project guide
 
-See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the model, event flow, metric definitions, UI data path, and known limitations.
+See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the model, implementation, event flow, metric definitions, UI data path, and known limitations.
